@@ -9,6 +9,9 @@ export const PARTY_TARGET_DATE = getUpcomingPartyDate();
 
 export const CONFETTI_COLORS = ['#FF6B9D', '#FFD166', '#06D6A0', '#4CC9F0', '#A855F7', '#FB923C'];
 
+export const VENUE_MAP_URL =
+  'https://www.google.com/maps/search/?api=1&query=Sunshine+Garden+Pavilion+Bengaluru';
+
 export const BABY_PHOTOS = [
   {
     id: 'p1',
@@ -72,7 +75,8 @@ export const TRANSLATIONS = {
     }),
     timeLabel: 'ಸಂಜೆ 4:00 – 7:00 ಗಂಟೆ',
     venueName: 'ಸನ್‌ಶೈನ್ ಗಾರ್ಡನ್ ಪೆವಿಲಿಯನ್',
-    venueAddress: '42 ರೇನ್‌ಬೋ ಮೆಡೋ ಲೇನ್, ಬ್ಲಾಸಮ್ ಪಾರ್ಕ್',
+    venueAddress: '42 ರೇನ್‌ಬೋ ಮೆಡೋ ಲೇನ್, ಬ್ಲಾಸಮ್ ಪಾರ್ಕ್, ಬೆಂಗಳೂರು',
+    openMap: 'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ನೋಡಿ',
     dressCode: 'ಬಣ್ಣಬಣ್ಣದ ಉಡುಗೆ ಮತ್ತು ಪಾರ್ಟಿ ಟೋಪಿ',
     hostNote: 'ನಗು, ಆಟ, ಬಬಲ್ ಮ್ಯಾಜಿಕ್ ಮತ್ತು ರುಚಿಯಾದ ಕಾಮನಬಿಲ್ಲು ಕೇಕ್‌ಗಾಗಿ ಕುಟುಂಬ ಸಮೇತ ಬನ್ನಿ!',
     ctaRsvp: 'RSVP ಮಾಡಿ!',
@@ -137,7 +141,8 @@ export const TRANSLATIONS = {
     }),
     timeLabel: '4:00 PM – 7:00 PM',
     venueName: 'Sunshine Garden Pavilion',
-    venueAddress: '42 Rainbow Meadow Lane, Blossom Park',
+    venueAddress: '42 Rainbow Meadow Lane, Blossom Park, Bengaluru',
+    openMap: 'Open in Google Maps',
     dressCode: 'Bright Colors & Party Hats',
     hostNote: 'Bring your biggest smile for face painting, bubble magic, and a giant rainbow cake!',
     ctaRsvp: 'RSVP Now!',

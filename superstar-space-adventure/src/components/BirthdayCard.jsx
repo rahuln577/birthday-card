@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, MapPin, Shirt, Sparkles, PartyPopper, Rocket, CheckCircle2, RotateCcw } from 'lucide-react';
-import { CONFETTI_COLORS, BABY_PHOTOS } from '../data/eventData';
+import { Calendar, Clock, MapPin, Shirt, Sparkles, PartyPopper, Rocket, CheckCircle2, RotateCcw, Navigation } from 'lucide-react';
+import { CONFETTI_COLORS, BABY_PHOTOS, VENUE_MAP_URL } from '../data/eventData';
 import { CountdownTimer } from './CountdownTimer';
 import { BabyPhotoGallery } from './BabyPhotoGallery';
 import { AstronautKitty, AstroDino, FriendlyRocket } from './SpaceMascots';
@@ -17,6 +17,7 @@ export function BirthdayCard({ lang, t, onOpenRsvp, onReplayEnvelope, rsvpRecord
       label: t.labels.venue,
       value: t.venueName,
       sub: t.venueAddress,
+      mapUrl: VENUE_MAP_URL,
       color: 'bg-fuchsia-500/20 text-fuchsia-300',
     },
     { icon: Shirt, label: t.labels.dressCode, value: t.dressCode, color: 'bg-indigo-400/25 text-indigo-200' },
@@ -114,6 +115,17 @@ export function BirthdayCard({ lang, t, onOpenRsvp, onReplayEnvelope, rsvpRecord
                         <p className="mt-0.5 text-xs font-semibold leading-snug text-slate-300">
                           {item.sub}
                         </p>
+                      )}
+                      {item.mapUrl && (
+                        <a
+                          href={item.mapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-cyan-400 px-3 py-1 font-display text-xs font-bold text-slate-950 shadow-sm hover:bg-cyan-300 transition-colors"
+                        >
+                          <Navigation className="w-3.5 h-3.5" />
+                          <span>{t.openMap}</span>
+                        </a>
                       )}
                     </div>
                   </div>

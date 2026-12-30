@@ -9,6 +9,9 @@ export const PARTY_TARGET_DATE = getUpcomingPartyDate();
 
 export const CONFETTI_COLORS = ['#38BDF8', '#FACC15', '#F472B6', '#A78BFA', '#34D399', '#FB923C'];
 
+export const VENUE_MAP_URL =
+  'https://www.google.com/maps/search/?api=1&query=Starlight+Galaxy+Clubhouse+Bengaluru';
+
 export const BABY_PHOTOS = [
   {
     id: 'p1',
@@ -72,7 +75,8 @@ export const TRANSLATIONS = {
     }),
     timeLabel: 'ಸಂಜೆ 4:00 – 7:00 ಗಂಟೆ',
     venueName: 'ಸ್ಟಾರ್‌ಲೈಟ್ ಗ್ಯಾಲಕ್ಸಿ ಕ್ಲಬ್‌ಹೌಸ್',
-    venueAddress: '88 ಕಾಸ್ಮಿಕ್ ಆರ್ಬಿಟ್ ವೇ, ಡಿಸ್ಕವರಿ ಡೋಮ್',
+    venueAddress: '88 ಕಾಸ್ಮಿಕ್ ಆರ್ಬಿಟ್ ವೇ, ಡಿಸ್ಕವರಿ ಡೋಮ್, ಬೆಂಗಳೂರು',
+    openMap: 'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ನೋಡಿ',
     dressCode: 'ಸ್ಪೇಸ್ ಸೂಟ್, ನಕ್ಷತ್ರಗಳು ಮತ್ತು ನಿಯಾನ್ ಬಣ್ಣಗಳು',
     hostNote: 'ನಕ್ಷತ್ರಗಳ ಲೋಕದಲ್ಲಿ ಮೋಜಿನ ಆಟಗಳು, ಗ್ಲೋ ಸ್ಟಿಕ್ಕರ್‌ಗಳು ಮತ್ತು ರಾಕೆಟ್ ಕೇಕ್‌ಗಾಗಿ ಕುಟುಂಬ ಸಮೇತ ಬನ್ನಿ!',
     ctaRsvp: 'RSVP ಮಾಡಿ!',
@@ -137,7 +141,8 @@ export const TRANSLATIONS = {
     }),
     timeLabel: '4:00 PM – 7:00 PM',
     venueName: 'Starlight Galaxy Clubhouse',
-    venueAddress: '88 Cosmic Orbit Way, Discovery Dome',
+    venueAddress: '88 Cosmic Orbit Way, Discovery Dome, Bengaluru',
+    openMap: 'Open in Google Maps',
     dressCode: 'Space Suits, Stars & Neon Glow',
     hostNote: 'Mission control says get ready for zero-gravity games, glow stickers, and a rocket cake!',
     ctaRsvp: 'Join the Crew (RSVP)',
