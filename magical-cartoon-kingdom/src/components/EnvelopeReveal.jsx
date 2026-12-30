@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, MailOpen } from 'lucide-react';
-import { EVENT_CONFIG } from '../data/eventData';
+import { CONFETTI_COLORS, BABY_PHOTOS } from '../data/eventData';
 import { PartyBear, HappyBunny } from './KingdomMascots';
 import { celebrationConfetti } from '../utils/confetti';
 import { birthdayAudio } from '../utils/birthdayAudio';
 
-export function EnvelopeReveal({ onOpen }) {
+export function EnvelopeReveal({ onOpen, t }) {
   const [opening, setOpening] = useState(false);
 
   const handleOpenClick = () => {
@@ -14,7 +14,7 @@ export function EnvelopeReveal({ onOpen }) {
     setOpening(true);
     birthdayAudio.playPopSound('sparkle');
     birthdayAudio.start();
-    celebrationConfetti(EVENT_CONFIG.confettiColors);
+    celebrationConfetti(CONFETTI_COLORS);
 
     window.setTimeout(() => {
       onOpen();
@@ -27,16 +27,28 @@ export function EnvelopeReveal({ onOpen }) {
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 1.08, y: -24 }}
       transition={{ duration: 0.45, ease: 'easeOut' }}
-      className="relative z-10 flex flex-col items-center justify-center px-4 py-10 min-h-screen"
+      className="relative z-10 flex flex-col items-center justify-center px-4 pt-16 pb-10 min-h-screen"
     >
-      <div className="mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-display text-xs sm:text-sm font-bold shadow-sm border bg-white/90 text-pink-600 border-pink-200">
+      <div className="mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-display text-xs sm:text-sm font-bold shadow-sm border bg-white/90 text-pink-600 border-pink-200">
         <Sparkles className="w-4 h-4 text-amber-400" />
-        <span>{EVENT_CONFIG.themeName}</span>
+        <span>{t.themeName}</span>
       </div>
 
-      <div className="flex items-end justify-center gap-4 sm:gap-8 -mb-5 z-10">
-        <PartyBear className="w-24 h-28 sm:w-32 sm:h-36" />
-        <HappyBunny className="w-20 h-28 sm:w-28 sm:h-36" />
+      {/* Peeking Mascots + Circular Baby Portrait */}
+      <div className="flex items-end justify-center gap-2 sm:gap-5 -mb-5 z-10">
+        <PartyBear className="w-20 h-24 sm:w-28 sm:h-32" />
+        <motion.div
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+          className="h-24 w-24 sm:h-28 sm:w-28 rounded-full p-1 bg-gradient-to-tr from-pink-500 via-amber-400 to-sky-400 shadow-lg mb-2"
+        >
+          <img
+            src={BABY_PHOTOS[0].src}
+            alt={t.childName}
+            className="h-full w-full rounded-full object-cover border-2 border-white"
+          />
+        </motion.div>
+        <HappyBunny className="w-18 h-24 sm:w-24 sm:h-32" />
       </div>
 
       <motion.div
@@ -49,7 +61,7 @@ export function EnvelopeReveal({ onOpen }) {
             handleOpenClick();
           }
         }}
-        aria-label={EVENT_CONFIG.ctaOpen}
+        aria-label={t.ctaOpen}
         whileHover={{ scale: 1.03, y: -4 }}
         whileTap={{ scale: 0.97 }}
         className="relative w-full max-w-md cursor-pointer rounded-3xl p-6 sm:p-8 text-center border-4 shadow-2xl overflow-hidden select-none bg-gradient-to-br from-white via-pink-50 to-amber-50 border-white shadow-pink-300/45"
@@ -73,23 +85,23 @@ export function EnvelopeReveal({ onOpen }) {
           <MailOpen className="w-8 h-8 sm:w-9 sm:h-9" />
         </motion.div>
 
-        <h1 className="relative z-10 font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-purple-900">
-          {EVENT_CONFIG.envelopeTitle}
+        <h1 className="relative z-10 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-purple-900 leading-snug">
+          {t.envelopeTitle}
         </h1>
 
         <p className="relative z-10 mt-2 text-sm sm:text-base font-semibold text-slate-600">
-          {EVENT_CONFIG.envelopeSubtitle}
+          {t.envelopeSubtitle}
         </p>
 
         <div className="relative z-10 mt-6">
           <span className="inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-3.5 font-display text-base sm:text-lg font-extrabold bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 text-white btn-toy-kingdom">
             <Sparkles className="w-5 h-5" />
-            <span>{opening ? 'Opening...' : EVENT_CONFIG.ctaOpen}</span>
+            <span>{opening ? t.opening : t.ctaOpen}</span>
           </span>
         </div>
 
         <p className="relative z-10 mt-4 text-xs font-semibold text-pink-500/90">
-          Plays cheerful Happy Birthday music when opened
+          {t.musicHint}
         </p>
       </motion.div>
     </motion.section>

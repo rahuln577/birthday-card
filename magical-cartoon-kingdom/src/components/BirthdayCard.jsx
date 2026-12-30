@@ -1,24 +1,25 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, MapPin, Shirt, Sparkles, PartyPopper, CheckCircle2, RotateCcw } from 'lucide-react';
-import { EVENT_CONFIG } from '../data/eventData';
+import { CONFETTI_COLORS, BABY_PHOTOS } from '../data/eventData';
 import { CountdownTimer } from './CountdownTimer';
+import { BabyPhotoGallery } from './BabyPhotoGallery';
 import { PartyBear, HappyBunny, PlayfulPuppy } from './KingdomMascots';
 import { celebrationConfetti } from '../utils/confetti';
 import { birthdayAudio } from '../utils/birthdayAudio';
 
-export function BirthdayCard({ onOpenRsvp, onReplayEnvelope, rsvpRecord }) {
+export function BirthdayCard({ lang, t, onOpenRsvp, onReplayEnvelope, rsvpRecord }) {
   const details = [
-    { icon: Calendar, label: 'Date', value: EVENT_CONFIG.dateLabel, color: 'bg-pink-100 text-pink-600' },
-    { icon: Clock, label: 'Time', value: EVENT_CONFIG.timeLabel, color: 'bg-amber-100 text-amber-600' },
+    { icon: Calendar, label: t.labels.date, value: t.dateLabel, color: 'bg-pink-100 text-pink-600' },
+    { icon: Clock, label: t.labels.time, value: t.timeLabel, color: 'bg-amber-100 text-amber-600' },
     {
       icon: MapPin,
-      label: 'Venue',
-      value: EVENT_CONFIG.venueName,
-      sub: EVENT_CONFIG.venueAddress,
+      label: t.labels.venue,
+      value: t.venueName,
+      sub: t.venueAddress,
       color: 'bg-emerald-100 text-emerald-600',
     },
-    { icon: Shirt, label: 'Dress Code', value: EVENT_CONFIG.dressCode, color: 'bg-sky-100 text-sky-600' },
+    { icon: Shirt, label: t.labels.dressCode, value: t.dressCode, color: 'bg-sky-100 text-sky-600' },
   ];
 
   return (
@@ -27,7 +28,7 @@ export function BirthdayCard({ onOpenRsvp, onReplayEnvelope, rsvpRecord }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -18, scale: 0.96 }}
       transition={{ duration: 0.45, ease: 'easeOut' }}
-      className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-24 pt-6 sm:px-6 sm:pt-10"
+      className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-24 pt-16 sm:px-6 sm:pt-16"
     >
       <div className="relative overflow-hidden rounded-[2rem] border-4 shadow-2xl bg-white/92 border-white text-slate-800 shadow-pink-300/40">
         {/* Top Banner */}
@@ -35,46 +36,63 @@ export function BirthdayCard({ onOpenRsvp, onReplayEnvelope, rsvpRecord }) {
           <button
             type="button"
             onClick={onReplayEnvelope}
-            title="Replay envelope animation"
+            title={t.replay}
             className="absolute top-4 right-4 inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-bold bg-white/85 text-purple-700 hover:bg-white shadow-sm transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Replay</span>
+            <span className="hidden sm:inline">{t.replay}</span>
           </button>
 
           <div className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-display text-xs sm:text-sm font-bold shadow-sm bg-white/90 text-pink-600 border border-pink-200">
             <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>{EVENT_CONFIG.themeName}</span>
+            <span>{t.themeName}</span>
           </div>
 
-          <div className="mt-4 flex items-end justify-center gap-2 sm:gap-5">
-            <HappyBunny className="w-20 h-28 sm:w-28 sm:h-36" />
-            <PartyBear className="w-24 h-28 sm:w-32 sm:h-36" />
-            <PlayfulPuppy className="w-20 h-24 sm:w-28 sm:h-32" />
+          {/* Featured Hero Baby Portrait flanked by Mascots */}
+          <div className="mt-5 flex items-end justify-center gap-2 sm:gap-5">
+            <HappyBunny className="w-16 h-24 sm:w-24 sm:h-32" />
+            <motion.div
+              whileHover={{ scale: 1.06 }}
+              className="relative h-28 w-28 sm:h-36 sm:w-36 rounded-full p-1.5 bg-gradient-to-tr from-pink-500 via-amber-400 to-sky-400 shadow-xl shrink-0"
+            >
+              <img
+                src={BABY_PHOTOS[0].src}
+                alt={t.childName}
+                className="h-full w-full rounded-full object-cover border-4 border-white"
+              />
+            </motion.div>
+            <PartyBear className="w-18 h-24 sm:w-26 sm:h-32" />
           </div>
 
-          <p className="mt-3 font-display text-xs sm:text-sm font-bold uppercase tracking-widest text-pink-500">
-            You’re Invited to Celebrate
+          <p className="mt-4 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-pink-500">
+            {t.invitedEyebrow}
           </p>
-          <h1 className="mt-1 font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-pink-500 via-purple-600 to-sky-500 bg-clip-text text-transparent">
-            {EVENT_CONFIG.childName}
+          <h1 className="mt-1 font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-snug bg-gradient-to-r from-pink-500 via-purple-600 to-sky-500 bg-clip-text text-transparent">
+            {t.childName}
           </h1>
           <p className="mx-auto mt-2 max-w-lg text-sm sm:text-base font-bold text-slate-600">
-            {EVENT_CONFIG.tagline}
+            {t.tagline}
           </p>
 
-          <p className="mt-3 inline-block rounded-full px-3 py-1 text-xs font-bold bg-white/75 text-purple-600">
-            Tip: Tap the floating balloons & party friends for magic confetti!
-          </p>
+          <div className="mt-3 flex items-center justify-center gap-2">
+            <p className="inline-block rounded-full px-3 py-1 text-xs font-bold bg-white/75 text-purple-600">
+              {t.tapHint}
+            </p>
+          </div>
         </div>
 
         {/* Card Body */}
         <div className="px-5 py-6 sm:px-8 sm:py-8 space-y-7">
-          <CountdownTimer />
+          {/* Baby Photos Gallery */}
+          <BabyPhotoGallery lang={lang} t={t} />
 
+          {/* Live Countdown Timer */}
+          <CountdownTimer t={t} />
+
+          {/* Event Details */}
           <div>
             <h2 className="text-center font-display text-lg sm:text-xl font-extrabold mb-3.5 text-purple-900">
-              Party Details
+              {t.detailsTitle}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {details.map((item) => {
@@ -106,20 +124,16 @@ export function BirthdayCard({ onOpenRsvp, onReplayEnvelope, rsvpRecord }) {
             </div>
           </div>
 
-          <div className="rounded-2xl p-4 sm:p-5 text-center border-2 border-dashed bg-amber-50/85 border-amber-300 text-amber-900">
-            <p className="text-sm sm:text-base font-bold leading-relaxed">“{EVENT_CONFIG.hostNote}”</p>
+          {/* Host Note + Playful Puppy */}
+          <div className="flex flex-col sm:flex-row items-center gap-3 rounded-2xl p-4 sm:p-5 text-center sm:text-left border-2 border-dashed bg-amber-50/85 border-amber-300 text-amber-900">
+            <PlayfulPuppy className="w-16 h-20 sm:w-20 sm:h-24 shrink-0" />
+            <p className="text-sm sm:text-base font-bold leading-relaxed">“{t.hostNote}”</p>
           </div>
 
           {rsvpRecord && (
-            <div className="flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <div className="flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 text-center">
               <CheckCircle2 className="w-5 h-5 shrink-0" />
-              <span>
-                RSVP saved for {rsvpRecord.guestName} (
-                {rsvpRecord.attending === 'yes'
-                  ? `Attending · ${rsvpRecord.kidsCount} ${rsvpRecord.kidsCount === 1 ? 'kid' : 'kids'}`
-                  : 'Unable to attend'}
-                )
-              </span>
+              <span>{t.rsvpSaved(rsvpRecord.guestName, rsvpRecord.attending, rsvpRecord.kidsCount)}</span>
             </div>
           )}
 
@@ -130,19 +144,19 @@ export function BirthdayCard({ onOpenRsvp, onReplayEnvelope, rsvpRecord }) {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl px-8 py-4 font-display text-lg font-extrabold bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 text-white btn-toy-kingdom"
             >
               <PartyPopper className="w-5 h-5" />
-              <span>{rsvpRecord ? 'Update RSVP' : EVENT_CONFIG.ctaRsvp}</span>
+              <span>{rsvpRecord ? t.ctaUpdateRsvp : t.ctaRsvp}</span>
             </button>
 
             <button
               type="button"
               onClick={() => {
                 birthdayAudio.playPopSound('sparkle');
-                celebrationConfetti(EVENT_CONFIG.confettiColors);
+                celebrationConfetti(CONFETTI_COLORS);
               }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-4 font-display text-base font-bold border-2 transition-colors bg-purple-50 border-purple-200 text-purple-700 hover:bg-purple-100"
             >
               <Sparkles className="w-5 h-5" />
-              <span>Pop Confetti!</span>
+              <span>{t.popConfetti}</span>
             </button>
           </div>
         </div>

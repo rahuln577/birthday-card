@@ -1,29 +1,31 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, PartyPopper, CheckCircle2, Minus, Plus, Users } from 'lucide-react';
-import { EVENT_CONFIG } from '../data/eventData';
+import { CONFETTI_COLORS } from '../data/eventData';
 import { celebrationConfetti } from '../utils/confetti';
 import { birthdayAudio } from '../utils/birthdayAudio';
 
-export function RsvpModal({ isOpen, onClose, onSubmitted }) {
+export function RsvpModal({ isOpen, onClose, onSubmitted, t }) {
   const [guestName, setGuestName] = useState('');
   const [attending, setAttending] = useState('yes');
   const [kidsCount, setKidsCount] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
+  const r = t.rsvp;
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const trimmed = guestName.trim();
     if (!trimmed) {
-      setError('Please enter your name so mission control knows who is joining!');
+      setError(r.nameError);
       return;
     }
     setError('');
     setSubmitted(true);
     birthdayAudio.playPopSound('sparkle');
     if (attending === 'yes') {
-      celebrationConfetti(EVENT_CONFIG.confettiColors);
+      celebrationConfetti(CONFETTI_COLORS);
     }
     onSubmitted?.({ guestName: trimmed, attending, kidsCount: attending === 'yes' ? kidsCount : 0 });
   };
@@ -75,14 +77,12 @@ export function RsvpModal({ isOpen, onClose, onSubmitted }) {
                   <CheckCircle2 className="w-11 h-11" />
                 </motion.div>
 
-                <h2 id="rsvp-modal-title" className="font-display text-2xl sm:text-3xl font-extrabold">
-                  {attending === 'yes' ? 'Woohoo! Ready for Liftoff!' : 'Thanks for Letting Us Know!'}
+                <h2 id="rsvp-modal-title" className="font-display text-2xl sm:text-3xl font-extrabold leading-snug">
+                  {attending === 'yes' ? r.successYesTitle : r.successNoTitle}
                 </h2>
 
                 <p className="mt-2 text-sm sm:text-base font-semibold text-cyan-100">
-                  {attending === 'yes'
-                    ? `Yay ${guestName}! We saved ${kidsCount} ${kidsCount === 1 ? 'astronaut seat' : 'astronaut seats'} for ${EVENT_CONFIG.childName}`
-                    : `We’ll miss you, ${guestName}! Sending cosmic birthday hugs from Aarav.`}
+                  {attending === 'yes' ? r.successYesMsg(guestName, kidsCount) : r.successNoMsg(guestName)}
                 </p>
 
                 <button
@@ -90,7 +90,7 @@ export function RsvpModal({ isOpen, onClose, onSubmitted }) {
                   onClick={handleClose}
                   className="mt-6 w-full rounded-2xl py-3 font-display text-base font-extrabold bg-gradient-to-r from-yellow-300 to-amber-400 text-slate-950 btn-toy-space"
                 >
-                  Back to Invitation
+                  {r.backBtn}
                 </button>
               </div>
             ) : (
@@ -98,16 +98,14 @@ export function RsvpModal({ isOpen, onClose, onSubmitted }) {
                 <div className="flex items-center gap-2.5 mb-1">
                   <PartyPopper className="w-6 h-6 text-yellow-300" />
                   <h2 id="rsvp-modal-title" className="font-display text-2xl font-extrabold">
-                    Crew RSVP
+                    {r.title}
                   </h2>
                 </div>
-                <p className="text-sm font-semibold mb-5 text-cyan-200/90">
-                  Let us know if you can join {EVENT_CONFIG.childName}
-                </p>
+                <p className="text-sm font-semibold mb-5 text-cyan-200/90">{r.subtitle}</p>
 
                 <div className="mb-4">
                   <label htmlFor="rsvp-guest-name" className="block font-display text-sm font-bold mb-1.5 text-cyan-200">
-                    Guest / Family Name
+                    {r.nameLabel}
                   </label>
                   <input
                     id="rsvp-guest-name"
@@ -117,7 +115,7 @@ export function RsvpModal({ isOpen, onClose, onSubmitted }) {
                       setGuestName(e.target.value);
                       if (error) setError('');
                     }}
-                    placeholder="e.g., Maya & Leo's Family"
+                    placeholder={r.namePlaceholder}
                     className="w-full rounded-2xl px-4 py-3 text-sm sm:text-base font-semibold border-2 focus:outline-none transition-colors bg-slate-800/90 border-indigo-600 text-white placeholder-slate-400 focus:border-cyan-400"
                   />
                   {error && <p className="mt-1.5 text-xs font-bold text-rose-400">{error}</p>}
@@ -125,30 +123,30 @@ export function RsvpModal({ isOpen, onClose, onSubmitted }) {
 
                 <div className="mb-4">
                   <span className="block font-display text-sm font-bold mb-1.5 text-cyan-200">
-                    Will you be attending?
+                    {r.attendingLabel}
                   </span>
                   <div className="grid grid-cols-2 gap-2.5">
                     <button
                       type="button"
                       onClick={() => setAttending('yes')}
-                      className={`rounded-2xl py-3 px-3 font-display text-sm font-bold border-2 transition-all ${
+                      className={`rounded-2xl py-3 px-2.5 font-display text-xs sm:text-sm font-bold border-2 transition-all ${
                         attending === 'yes'
                           ? 'bg-cyan-400 text-slate-950 border-yellow-300 shadow-md'
                           : 'bg-slate-800/80 text-slate-300 border-slate-700'
                       }`}
                     >
-                      Yes, we’re in!
+                      {r.yesBtn}
                     </button>
                     <button
                       type="button"
                       onClick={() => setAttending('no')}
-                      className={`rounded-2xl py-3 px-3 font-display text-sm font-bold border-2 transition-all ${
+                      className={`rounded-2xl py-3 px-2.5 font-display text-xs sm:text-sm font-bold border-2 transition-all ${
                         attending === 'no'
                           ? 'bg-rose-500 text-white border-rose-300 shadow-md'
                           : 'bg-slate-800/80 text-slate-300 border-slate-700'
                       }`}
                     >
-                      Sorry, can’t make it
+                      {r.noBtn}
                     </button>
                   </div>
                 </div>
@@ -157,7 +155,7 @@ export function RsvpModal({ isOpen, onClose, onSubmitted }) {
                   <div className="mb-6">
                     <span className="flex items-center gap-1.5 font-display text-sm font-bold mb-1.5 text-cyan-200">
                       <Users className="w-4 h-4" />
-                      Number of Kids
+                      {r.kidsLabel}
                     </span>
                     <div className="flex items-center justify-between rounded-2xl border-2 px-4 py-2 bg-slate-800/90 border-indigo-600">
                       <button
@@ -187,7 +185,7 @@ export function RsvpModal({ isOpen, onClose, onSubmitted }) {
                   type="submit"
                   className="w-full rounded-2xl py-3.5 font-display text-base sm:text-lg font-extrabold bg-gradient-to-r from-yellow-300 via-amber-300 to-yellow-400 text-slate-950 btn-toy-space"
                 >
-                  Send RSVP!
+                  {r.submitBtn}
                 </button>
               </form>
             )}

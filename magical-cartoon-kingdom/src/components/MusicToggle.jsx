@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Volume2, VolumeX, Music } from 'lucide-react';
 import { birthdayAudio } from '../utils/birthdayAudio';
 
-export function MusicToggle() {
+export function MusicToggle({ t }) {
   const [isPlaying, setIsPlaying] = useState(birthdayAudio.isPlaying());
 
   useEffect(() => {
@@ -14,7 +14,7 @@ export function MusicToggle() {
     <motion.button
       type="button"
       onClick={() => birthdayAudio.toggle()}
-      aria-label={isPlaying ? 'Mute Happy Birthday music' : 'Play Happy Birthday music'}
+      aria-label={isPlaying ? t.musicAriaOn : t.musicAriaOff}
       aria-pressed={isPlaying}
       animate={isPlaying ? { y: [0, -5, 0] } : { y: 0 }}
       transition={isPlaying ? { duration: 1.5, repeat: Infinity, ease: 'easeInOut' } : {}}
@@ -38,7 +38,7 @@ export function MusicToggle() {
           </motion.span>
         )}
       </span>
-      <span className="hidden sm:inline">{isPlaying ? 'Music On' : 'Play Music'}</span>
+      <span className="hidden sm:inline">{isPlaying ? t.musicOn : t.musicOff}</span>
     </motion.button>
   );
 }

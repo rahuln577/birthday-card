@@ -7,7 +7,7 @@
   body {
     overflow-x: hidden;
     max-width: 100vw;
-    font-family: 'Nunito', 'Fredoka', ui-rounded, system-ui, sans-serif;
+    font-family: 'Noto Sans Kannada', 'Nunito', 'Fredoka', ui-rounded, system-ui, sans-serif;
     scroll-behavior: smooth;
   }
 
@@ -16,7 +16,7 @@
   h3,
   h4,
   .font-display {
-    font-family: 'Fredoka', 'Baloo 2', ui-rounded, system-ui, sans-serif;
+    font-family: 'Noto Sans Kannada', 'Fredoka', 'Baloo 2', ui-rounded, system-ui, sans-serif;
   }
 }
 
